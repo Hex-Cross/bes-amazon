@@ -18,13 +18,15 @@ Amazon may show different menus depending on region, account permissions and con
 | --- | --- | --- |
 | Sales and Traffic by Child Item | `(Child) ASIN` or `Child ASIN`, `Units Ordered`, `Ordered Product Sales`. Include `SKU` for a reliable product-cost match. | Ordered sales and units by child listing. |
 | Sponsored Products advertised product | `Advertised SKU`, `Advertised ASIN`, `Campaign Name`, `Ad Group Name`, `Spend` | Product ad spend and attributed sales when supplied. |
-| Sponsored Products campaign | `Campaign Name`, `Budget`, `Impressions`, `Clicks`, `Spend` | Campaign spend or a comparison total. |
-| Sponsored Products placement | `Campaign Name`, `Placement`, `Impressions`, `Clicks`, `Spend` | Spend grouped by placement. |
-| Sponsored Products targeting | `Campaign Name`, `Ad Group Name`, `Targeting`, `Match Type`, `Spend` | Spend grouped by target. |
+| Sponsored Products campaign | `Campaign Name`, `Budget`, `Impressions`, `Clicks`, `Spend` | Report-level ad spend. |
+| Sponsored Products placement | `Campaign Name`, `Placement`, `Impressions`, `Clicks`, `Spend` | Report-level ad spend. |
+| Sponsored Products targeting | `Campaign Name`, `Ad Group Name`, `Targeting`, `Match Type`, `Spend` | Report-level ad spend. |
 | V2 flat file settlement | `settlement-id`, `currency`, `transaction-type`, `amount-type`, `amount-description`, `amount`, `posted-date` | Settlement item fees, refund principal and findings. |
 | FBA Customer Returns | `return-date`, `order-id`, `sku`, `asin`, `quantity`, `status` | Units physically returned. |
 | FBA Fee Preview | `sku`, `asin`, `currency`, `estimated-fee-total`, `amazon-store` | Estimated per-unit fees. |
 | Seller unit costs | `SKU`, `ASIN`, `Unit Cost`, `Currency` | User-supplied unit costs for the contribution estimate. |
+
+When several advertising report types are imported, the dashboard uses one for its ad totals to avoid adding overlapping figures. It uses advertised product first, then campaign, targeting and placement. Product rows use matching data from advertised product exports.
 
 Ad reports can use `Cost` or `Total Cost` for spend and `Sales` or `7 Day Total Sales` for attributed sales. A header explicitly marked `($)` requires USD. Use original export fields and check for renamed or currency-converted columns in new templates. Recent clicks can receive attributed sales later in the standard seven-day seller attribution window. [Amazon Ads campaign report metrics](https://advertising.amazon.com/help/G4KJE82E7LDKAHZX)
 

@@ -223,3 +223,26 @@ test('incompatible report types, broken text and batches over the row limit fail
     const rows = Array.from({length: 501}, (_, index) => `B0DEMO${String(index).padStart(4, '0')},DEMO-${index},1,1.00`).join('\n');
     reject([source('large.csv', `${salesHeader}\n${rows}\n`)], /500 rows/);
 });
+
+test('daily ads outside the review and contradictory ad dates cannot contribute spend', () => {
+    const daily = 'Date,Advertised SKU,Advertised ASIN,Campaign Name,Ad Group Name,Spend,Sales\n';
+    reject([source('daily.csv', daily + `2026-01-01,DEMO,${product},Campaign,Group,9.00,20.00\n`)], /outside the review period/);
+    const conflicting = 'Date,' + adHeader + `\n2026-12-14,2026-12-16,2026-12-20,DEMO,Exact,DEMO,${product},8.15,20.50,USD\n`;
+    reject([source('conflicting.csv', conflicting)], /outside its declared start and end dates/);
+});
+
+test('incomplete ad attribution leaves ordered sales and ad spend available', () => {
+    const campaign = 'Campaign Name,Budget,Impressions,Clicks,Spend,Sales\nCampaign 1,25,70,3,8.15,20.50\nCampaign 2,25,90,6,10.00,\n';
+    const analysis = review([source('sales.csv', simpleSales), source('campaign.csv', campaign)]);
+    assert.equal(analysis.totals.sales, '100.00');
+    assert.equal(analysis.totals.spend, '18.15');
+    assert.equal(analysis.totals.attributed, null);
+    assert.match(findings(analysis), /does not provide them for every row/);
+});
+
+test('summary-only settlements and fee previews from a different marketplace are rejected', () => {
+    const settlement = readFileSync(new URL(manifest.files[3], sampleDirectory), 'utf8');
+    reject([source('settlement.tsv', settlement.split('\n').slice(0, 2).join('\n') + '\n')], /settlement transaction rows/);
+    const preview = readFileSync(new URL(manifest.files[5], sampleDirectory), 'utf8').replaceAll('\tUS\t', '\tCA\t');
+    reject([source('preview.tsv', preview)], /different Amazon marketplace/);
+});

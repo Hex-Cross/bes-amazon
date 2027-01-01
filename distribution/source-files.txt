@@ -31,6 +31,7 @@ docs/discovery/amazon-ppc-reports.md
 docs/discovery/amazon-settlement-fees-refunds.md
 docs/discovery/amazon-sku-contribution.md
 docs/install.md
+docs/media/bes-amazon-banner.png
 docs/media/guest-import.png
 docs/media/guest-overview.png
 docs/media/guest-products.png

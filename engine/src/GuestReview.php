@@ -227,6 +227,7 @@ final class GuestReview
         }
         $seen = [];
         $advertisedSpend = $attributed = null;
+        $completeAttribution = true;
         foreach ($rows as $row) {
             $currency = $row['currency'] ?? '';
             if ($currency !== '' && strtoupper($currency) !== $this->currency) {
@@ -235,6 +236,16 @@ final class GuestReview
             $dates = [$row['start date'] ?? '', $row['end date'] ?? ''];
             if ($dates !== ['', '']) {
                 $this->checkRange(...$dates);
+            }
+            $day = $row['date'] ?? '';
+            if ($day !== '') {
+                $this->checkRange($day, $day);
+                if ($dates !== ['', ''] && ($day < $dates[0] || $day > $dates[1])) {
+                    throw new InvalidReport('A report date falls outside its declared start and end dates.');
+                }
+                if ($dates === ['', '']) {
+                    $dates = [$day, $day];
+                }
             }
             $ad = in_array($kind, ['advertising', 'campaign', 'targeting', 'placement'], true);
             $key = match ($kind) {
@@ -256,7 +267,9 @@ final class GuestReview
                 $amount = $this->amount($row['spend'], true);
                 $advertisedSpend = self::add($advertisedSpend, $amount);
                 $reported = $row['7 day total sales'] ?? '';
-                if ($reported !== '') {
+                if ($reported === '') {
+                    $completeAttribution = false;
+                } else {
                     $attributed = self::add($attributed, $this->amount($reported, true));
                 }
                 if ($key !== null) {
@@ -271,7 +284,7 @@ final class GuestReview
         }
         if ($advertisedSpend !== null) {
             $this->sources[$kind]['spend'] = $advertisedSpend;
-            $this->sources[$kind]['attributed'] = $attributed;
+            $this->sources[$kind]['attributed'] = $completeAttribution ? $attributed : null;
         }
     }
 
@@ -296,6 +309,9 @@ final class GuestReview
                 break;
             case 'fee_preview':
             case 'costs':
+                if ($kind === 'fee_preview' && ! $this->sameStore($row['amazon-store'])) {
+                    throw new InvalidReport('The fee preview lists a different Amazon marketplace.');
+                }
                 $field = $kind === 'costs' ? 'cost' : 'estimated_fee';
                 $value = $this->amount($row[$kind === 'costs' ? 'unit cost' : 'estimated-fee-total'], true);
                 $previous = $this->products[$key][$field];
@@ -305,6 +321,23 @@ final class GuestReview
                 $this->products[$key][$field] = $value;
                 break;
         }
+    }
+
+    private function sameStore(string $store): bool
+    {
+        $marketplaces = [
+            'us' => 'amazon.com', 'ca' => 'amazon.ca', 'mx' => 'amazon.com.mx',
+            'br' => 'amazon.com.br', 'uk' => 'amazon.co.uk', 'gb' => 'amazon.co.uk',
+            'de' => 'amazon.de', 'fr' => 'amazon.fr', 'it' => 'amazon.it',
+            'es' => 'amazon.es', 'nl' => 'amazon.nl', 'se' => 'amazon.se',
+            'pl' => 'amazon.pl', 'be' => 'amazon.com.be', 'ie' => 'amazon.ie',
+            'tr' => 'amazon.com.tr', 'ae' => 'amazon.ae', 'sa' => 'amazon.sa',
+            'eg' => 'amazon.eg', 'in' => 'amazon.in', 'jp' => 'amazon.co.jp',
+            'au' => 'amazon.com.au', 'sg' => 'amazon.sg',
+        ];
+        $store = strtolower($store);
+        $marketplace = strtolower($this->marketplace);
+        return $store !== '' && ($marketplaces[$store] ?? $store) === ($marketplaces[$marketplace] ?? $marketplace);
     }
 
     private function settlement(array $rows): void
@@ -354,6 +387,9 @@ final class GuestReview
         }
         if (! $summary) {
             throw new InvalidReport('Include the original settlement summary row.');
+        }
+        if ($seen === []) {
+            throw new InvalidReport('Include the settlement transaction rows after its summary.');
         }
         if ($advertisingLine) {
             $this->findings[] = 'Settlement advertising charges are excluded from ordered sales and advertising report spend.';
@@ -411,6 +447,9 @@ final class GuestReview
             if (isset($this->sources[$kind]['spend'])) {
                 $this->totals['spend'] = $this->sources[$kind]['spend'];
                 $this->totals['attributed'] = $this->sources[$kind]['attributed'];
+                if ($this->totals['attributed'] === null) {
+                    $this->findings[] = 'Ad-attributed sales are unavailable because the selected advertising report does not provide them for every row.';
+                }
                 break;
             }
         }
