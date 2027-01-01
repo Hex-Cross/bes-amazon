@@ -29,11 +29,12 @@ exports.default = async ({ appOutDir, electronPlatformName, packager }) => {
     ? join(appOutDir, packager.appInfo.productFilename + '.app', 'Contents', 'Resources')
     : join(appOutDir, 'resources');
   const archive = join(resources, 'app.asar');
-  const entries = asar.listPackage(archive).map(name => name.replaceAll('\\', '/').slice(1));
-  const archivedFiles = entries.filter(name => {
-    const info = asar.statFile(archive, name, false);
-    if (info.link) throw new Error('Non-regular archived path: ' + name);
-    return !info.files;
+  const archivedFiles = asar.listPackage(archive).flatMap(entry => {
+    // ASAR expects the host's separators. The distribution manifest consistently uses '/'.
+    const relativeName = entry.slice(1);
+    const info = asar.statFile(archive, relativeName, false);
+    if (info.link) throw new Error('Non-regular archived path: ' + relativeName);
+    return info.files ? [] : [relativeName.replaceAll('\\', '/')];
   });
   requireExact('Application archive', appFiles, archivedFiles);
   requireExact('Unpacked application files', appFiles.filter(name => name.startsWith('engine/')),
