@@ -1,0 +1,15 @@
+# Jammy gives the PHP CLI a glibc 2.35 baseline for Debian 12 and Ubuntu 22.04 or later.
+FROM ubuntu:22.04@sha256:f8094bc50f643efc04935a4bc01e4050c7e117cfaefc6653c8215aa876f7762f AS php-build
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+      bison build-essential ca-certificates python3 re2c xz-utils \
+    && rm -rf /var/lib/apt/lists/*
+COPY packaging/php-runtime.py /usr/local/bin/bes-php-runtime
+RUN python3 /usr/local/bin/bes-php-runtime --target unix --linux-static-libgcc --output /opt/bes-php/php
+
+FROM node:24-bookworm@sha256:94e2ee3f505eff24c7ce2b866a6df9285f9652c42c9beefd1070ec3effc13e1f
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+      dpkg fakeroot rpm libarchive-tools libfuse2 xvfb xauth \
+      libgtk-3-0 libnss3 libasound2 libgbm1 libnotify4 libxss1 libxtst6 \
+    && rm -rf /var/lib/apt/lists/*
+COPY --from=php-build /opt/bes-php/php /opt/bes-php/php
+WORKDIR /src

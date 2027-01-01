@@ -1,0 +1,12 @@
+node_modules/
+dist/
+build/
+coverage/
+artifacts/
+runtime/
+runtimes/
+*.log
+.env
+.env.*
+.DS_Store
+Thumbs.db

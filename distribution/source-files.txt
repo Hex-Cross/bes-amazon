@@ -1,0 +1,78 @@
+.github/ISSUE_TEMPLATE/bug_report.yml
+.github/ISSUE_TEMPLATE/config.yml
+.github/ISSUE_TEMPLATE/feature_request.yml
+.github/pull_request_template.md
+.github/workflows/desktop.yml
+.gitignore
+CHANGELOG.md
+CODE_OF_CONDUCT.md
+CONTRIBUTING.md
+HANDOFF.md
+LICENSE
+NOTICE
+README.md
+SECURITY.md
+desktop/engine.cjs
+desktop/guest-summary.cjs
+desktop/host.test.cjs
+desktop/main.cjs
+desktop/preload.cjs
+desktop/startup.test.cjs
+distribution/app-files.json
+distribution/check-source.py
+distribution/runtime-files.json
+distribution/source-files.txt
+docs/amazon-exports.md
+docs/architecture.md
+docs/calculations.md
+docs/capture.mjs
+docs/development.md
+docs/discovery/amazon-ppc-reports.md
+docs/discovery/amazon-settlement-fees-refunds.md
+docs/discovery/amazon-sku-contribution.md
+docs/install.md
+docs/media/guest-import.png
+docs/media/guest-overview.png
+docs/media/guest-products.png
+docs/media/guest-quick-start.gif
+docs/privacy.md
+docs/releases/v0.1.0-beta.2.md
+docs/user-guide.md
+engine/README.md
+engine/review.php
+engine/src/GuestReview.php
+package-lock.json
+package.json
+packaging/.gitignore
+packaging/Dockerfile.linux
+packaging/Dockerfile.smoke
+packaging/README.md
+packaging/checksums.py
+packaging/electron-builder.yml
+packaging/icon.ico
+packaging/icon.png
+packaging/icon.svg
+packaging/package-lock.json
+packaging/package.json
+packaging/php-runtime.py
+packaging/prepare-appimage.mjs
+packaging/verify-distribution.cjs
+packaging/verify-linux.sh
+packaging/verify-windows.ps1
+samples/.gitattributes
+samples/README.md
+samples/generate.py
+samples/manifest.json
+samples/outside-period/Sponsored Products Prior Week.csv
+samples/weekly/FBA Customer Returns.tsv
+samples/weekly/FBA Fee Preview.tsv
+samples/weekly/Northline Unit Costs.csv
+samples/weekly/Sales and Traffic by Child Item.csv
+samples/weekly/Settlement Transactions.tsv
+samples/weekly/Sponsored Products Advertised Products.csv
+tests/financial/README.md
+tests/financial/review.test.mjs
+tools/discovery/github-visibility.py
+ui/app.js
+ui/index.html
+ui/styles.css

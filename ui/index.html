@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>BES Amazon Community Edition</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <aside class="sidebar">
+    <div class="brand">
+      <svg class="brand-mark" aria-hidden="true" viewBox="0 0 40 40">
+        <rect width="40" height="40" rx="8" fill="currentColor"></rect>
+        <path d="M9 29h22M12 26v-6h4v6m2 0V14h4v12m2 0V10h4v16" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+      <div><strong>BES Amazon</strong><span>Community Edition</span></div>
+    </div>
+    <nav aria-label="Workspace" id="navigation">
+      <button type="button" data-screen="overview" aria-current="page">Overview</button>
+      <button type="button" data-screen="import">Import Reports</button>
+      <button type="button" data-screen="guide">User Guide</button>
+    </nav>
+    <div class="sidebar-footer">
+      <span>Offline workspace</span>
+      <small>Developed by DAZ Solution</small>
+    </div>
+  </aside>
+  <main id="main" tabindex="-1">
+    <header class="topbar">
+      <span>Amazon reporting workspace</span>
+      <button class="button outline" type="button" data-open="import">Import reports</button>
+    </header>
+    <div class="page">
+      <div id="feedback" class="notice" role="status" aria-live="polite" hidden></div>
+      <section id="overview-screen" aria-labelledby="overview-title">
+        <header class="page-head">
+          <div><h1 id="overview-title">Overview</h1><p id="overview-subtitle">Reconcile your Amazon exports in one offline workspace.</p></div>
+          <div id="review-actions" class="actions" hidden>
+            <button type="button" id="export-summary" class="button primary">Export summary CSV</button>
+          </div>
+        </header>
+        <div id="overview-body"></div>
+      </section>
+      <section id="import-screen" hidden aria-labelledby="import-title">
+        <header class="page-head">
+          <div><h1 id="import-title">Import Reports</h1><p>Review one marketplace, currency and reporting period at a time.</p></div>
+          <button type="button" class="button outline" data-sample>Try sample review</button>
+        </header>
+        <div class="split import-layout">
+          <form class="panel import-form" id="import-form" aria-labelledby="review-details">
+            <h2 id="review-details">Review details</h2>
+            <div class="form-grid">
+              <label>Amazon marketplace<input type="text" name="marketplace" value="Amazon.com" maxlength="80" required></label>
+              <label>Currency<select name="currency" required><option value="USD">USD</option><option value="IDR">IDR</option></select></label>
+              <label>Period start<input type="date" name="from" required></label>
+              <label>Period end<input type="date" name="to" required></label>
+            </div>
+            <label class="input-files">Amazon report files
+              <input type="file" name="files" accept=".csv,.tsv,.txt" multiple required aria-describedby="file-hint">
+              <small id="file-hint">Choose up to six CSV, TSV or tab-separated TXT exports with English headers. Limits are 1 MiB per file, 2 MiB total and 500 source rows per review.</small>
+            </label>
+            <ul class="file-list" id="selected-files" aria-label="Chosen files" hidden></ul>
+            <output class="notice error" id="import-error" role="alert" hidden></output>
+            <button type="submit" class="button primary" id="analyze-button">Analyze reports</button>
+          </form>
+          <aside class="panel import-help">
+            <h2>Supported report sources</h2>
+            <ul>
+              <li>Sales and Traffic by Child ASIN</li>
+              <li>Sponsored Products reports</li>
+              <li>Settlement V2 and FBA customer returns</li>
+              <li>FBA fee previews and seller unit costs</li>
+            </ul>
+            <p>Keep original exports unchanged. Download them for the selected dates and currency.</p>
+            <button type="button" class="text-button" data-open="guide">See supported formats</button>
+          </aside>
+        </div>
+      </section>
+      <section id="guide-screen" hidden aria-labelledby="guide-title">
+        <header class="page-head"><div><h1 id="guide-title">User Guide</h1><p>Prepare your Amazon exports, review the numbers, and export a summary.</p></div></header>
+        <div class="guide-layout">
+          <section class="panel guide-section">
+            <h2>Prepare a review</h2>
+            <ol>
+              <li>Download Sales and Traffic by Child ASIN from Business Reports in Seller Central.</li>
+              <li>Download a matching Sponsored Products report from the Amazon Ads reporting area.</li>
+              <li>Add Settlement V2, FBA customer returns or fee previews if available. Add your own unit costs for estimates.</li>
+              <li>Keep all reports in the same marketplace, currency and reporting period. Use CSV or tab-separated TSV or TXT with English headers.</li>
+            </ol>
+            <p>Supported ads grains are advertised product, campaign, placement and targeting. Campaign-level totals are separate from product attribution. Spreadsheet and PDF inputs are outside the supported import formats.</p>
+            <p>Use one unique row per SKU and ASIN in a seller unit cost file with the headers <code>sku,asin,unit cost,currency</code>.</p>
+            <button type="button" class="button outline" data-open="import">Open import</button>
+          </section>
+          <section class="panel guide-section">
+            <h2>Read the results</h2>
+            <p>Ordered sales and ad-attributed sales describe different measures. Adding them would count some sales twice.</p>
+            <p>Estimated contribution equals ordered sales minus cost of units sold minus matched ad spend. Missing costs, conflicting identifiers and incomplete reporting periods can prevent an estimate. Fees, returns and other expenses are outside this estimate.</p>
+            <p>Expected FBA fees per unit and settlement fees are shown separately. Refund principal records money; returned units record quantity.</p>
+          </section>
+          <section class="panel guide-section">
+            <h2>Local data and privacy</h2>
+            <p>Imports are analyzed on this device. No account, API key or internet connection is needed. The current result is held in memory while the app is open.</p>
+            <p>Choose Export summary CSV to keep the reviewed totals in a folder you select. The CSV includes reported metrics and the number of product and finding entries.</p>
+          </section>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

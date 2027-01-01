@@ -1,0 +1,29 @@
+name: Bug report
+description: Report a reproducible problem with the desktop application.
+title: "[Bug] "
+body:
+  - type: input
+    id: version
+    attributes:
+      label: BES Amazon version and operating system
+      placeholder: App version, installer format and OS version
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Describe the actions taken and the results.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: format
+    attributes:
+      label: Report type or a synthetic example
+      description: Share only synthetic, anonymized examples. Never attach real Amazon data, screenshots with financial records, or credentials.

@@ -1,0 +1,76 @@
+appId: com.dazsolution.besamazon.community
+productName: BES Amazon Community Edition
+executableName: bes-amazon-community
+copyright: Copyright Paul Gunawan and DAZ Solution
+directories:
+  output: dist
+  buildResources: packaging
+files:
+  - "LICENSE"
+  - "NOTICE"
+  - "desktop/engine.cjs"
+  - "desktop/guest-summary.cjs"
+  - "desktop/main.cjs"
+  - "desktop/preload.cjs"
+  - "engine/review.php"
+  - "engine/src/GuestReview.php"
+  - "package.json"
+  - "samples/manifest.json"
+  - "samples/weekly/FBA Customer Returns.tsv"
+  - "samples/weekly/FBA Fee Preview.tsv"
+  - "samples/weekly/Northline Unit Costs.csv"
+  - "samples/weekly/Sales and Traffic by Child Item.csv"
+  - "samples/weekly/Settlement Transactions.tsv"
+  - "samples/weekly/Sponsored Products Advertised Products.csv"
+  - "ui/app.js"
+  - "ui/index.html"
+  - "ui/styles.css"
+asarUnpack:
+  - engine/**/*
+extraResources:
+  - from: packaging/runtime
+    to: runtime
+    filter:
+      - '**/*'
+afterPack: ./packaging/verify-distribution.cjs
+electronFuses:
+  runAsNode: false
+  enableNodeOptionsEnvironmentVariable: false
+  enableNodeCliInspectArguments: false
+  grantFileProtocolExtraPrivileges: false
+npmRebuild: false
+publish: null
+win:
+  icon: packaging/icon.ico
+  target: nsis
+  artifactName: bes-amazon-${version}-windows-${arch}-setup.${ext}
+nsis:
+  oneClick: false
+  installerIcon: icon.ico
+  uninstallerIcon: icon.ico
+  runAfterFinish: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: always
+  createStartMenuShortcut: true
+  shortcutName: BES Amazon Community Edition
+  uninstallDisplayName: BES Amazon Community Edition
+  deleteAppDataOnUninstall: false
+linux:
+  syncDesktopName: true
+  icon: packaging/icon.png
+  target:
+    - AppImage
+    - deb
+  category: Finance
+  synopsis: Offline Amazon seller report review
+  maintainer: DAZ Solution <support@dazsolution.com>
+  artifactName: bes-amazon-${version}-linux-${arch}.${ext}
+deb:
+  packageName: bes-amazon-community
+mac:
+  icon: packaging/icon.png
+  target: dmg
+  category: public.app-category.finance
+  artifactName: bes-amazon-${version}-macos-${arch}.${ext}
+  identity: "-"

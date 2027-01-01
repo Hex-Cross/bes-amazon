@@ -1,0 +1,21 @@
+[
+  "LICENSE",
+  "NOTICE",
+  "desktop/engine.cjs",
+  "desktop/guest-summary.cjs",
+  "desktop/main.cjs",
+  "desktop/preload.cjs",
+  "engine/review.php",
+  "engine/src/GuestReview.php",
+  "package.json",
+  "samples/manifest.json",
+  "samples/weekly/FBA Customer Returns.tsv",
+  "samples/weekly/FBA Fee Preview.tsv",
+  "samples/weekly/Northline Unit Costs.csv",
+  "samples/weekly/Sales and Traffic by Child Item.csv",
+  "samples/weekly/Settlement Transactions.tsv",
+  "samples/weekly/Sponsored Products Advertised Products.csv",
+  "ui/app.js",
+  "ui/index.html",
+  "ui/styles.css"
+]

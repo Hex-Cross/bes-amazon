@@ -1,0 +1,21 @@
+{
+  "name": "bes-amazon",
+  "version": "0.1.0-beta.2",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "Offline financial report review for Amazon sellers",
+  "author": "Paul Gunawan and DAZ Solution",
+  "homepage": "https://dazsolution.com",
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test desktop/*.test.cjs tests/financial/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "devDependencies": {
+    "electron": "45.8.3"
+  },
+  "desktopName": "bes-amazon-community.desktop"
+}

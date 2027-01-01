@@ -1,0 +1,4 @@
+return-date	order-id	sku	asin	quantity	detailed-disposition	reason	status
+2026-12-20T14:12:46Z	000-0000000-0000001	NL-01	B0DEMO0001	1	SELLABLE	UNWANTED_ITEM	Unit returned to inventory
+2026-12-20T14:12:46Z	000-0000000-0000002	NL-02	B0DEMO0002	1	SELLABLE	UNWANTED_ITEM	Unit returned to inventory
+2026-12-20T14:12:46Z	000-0000000-0000007	NL-07	B0DEMO0007	1	SELLABLE	UNWANTED_ITEM	Unit returned to inventory

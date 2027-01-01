@@ -1,0 +1,9 @@
+ARG BASE_IMAGE=debian:12@sha256:b67460dbc208490b4a9bc304fbf64bdbba683ac535343686e2fe5639eeffd9e6
+FROM ${BASE_IMAGE}
+ARG ALSA_PACKAGE=libasound2
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+      xvfb xauth xdg-utils libgtk-3-0 libnss3 "$ALSA_PACKAGE" libgbm1 libnotify4 \
+      libxss1 libxtst6 libsecret-1-0 libatspi2.0-0 libuuid1 libfuse2 \
+    && rm -rf /var/lib/apt/lists/*
+COPY packaging/verify-linux.sh /usr/local/bin/bes-verify
+ENTRYPOINT ["/bin/sh", "/usr/local/bin/bes-verify"]

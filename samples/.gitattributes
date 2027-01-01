@@ -1,0 +1,5 @@
+*.csv text eol=lf
+*.tsv text eol=lf
+*.json text eol=lf
+# Settlement summary rows intentionally end in tab-separated empty fields.
+"weekly/Settlement Transactions.tsv" whitespace=-blank-at-eol
